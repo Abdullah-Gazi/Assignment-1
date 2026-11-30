@@ -56,21 +56,20 @@ class Employee {
   protected name: string;
   private baseSalary: number;
 
-  constructor(name : string, baseSalary: number) 
-  {
+  constructor(name: string, baseSalary: number) {
     this.name = name;
     this.baseSalary = baseSalary;
   }
-  getDetails():string {
-    return `Employe: ${this.name}, base Salary: ${this.baseSalary}`;
+
+  getDetails(): string {
+    return `Employee: ${this.name}, Base Salary: ${this.baseSalary}`;
   }
 }
 
 class Manager extends Employee {
-  private department : string;
+  private department: string;
 
-  constructor(name : string,baseSalary : number,department : string)
-   {
+  constructor(name: string, baseSalary: number, department: string) {
     super(name, baseSalary);
     this.department = department;
   }
@@ -81,14 +80,17 @@ class Manager extends Employee {
 }
 
 
-async function validateAgeAsyn(age: number): Promise<string> {
-  return new Promise<string>((resolv, reject) => {
-    if (age < 18)  {
-      reject(new Error("Access denied : must be 18 or older "));
+
+
+async function validateAgeAsync(age: number): Promise<string> {
+  return new Promise<string>((resolve, reject) => {
+    if (age < 18) {
+      reject(new Error("Access Denied: Must be 18 or older"));
     } else {
-        setTimeout(() => {
-        resolv ("Access granted");
+      setTimeout(() => {
+        resolve("Access Granted");
       }, 1000);
     }
- });
+  });
 }
+
